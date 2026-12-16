@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bumble Coffee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body>
+    <div class="ambient-bg" aria-hidden="true">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="orb orb-4"></div>
+    </div>
+    <div class="backdrop-haze" aria-hidden="true"></div>
+    <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+    <div class="page-wrapper">
+        <div class="top-bar">
+            <button type="button" class="profile-trigger" id="open-profile-btn" aria-label="Личный кабинет">
+                <span class="header-avatar-wrap" id="header-avatar-wrap">
+                    <svg class="profile-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M4.5 20.2c1.6-3.7 4.4-5.4 7.5-5.4s5.9 1.7 7.5 5.4"/>
+                    </svg>
+                </span>
+                <span class="profile-trigger-text" id="header-profile-label">Войти</span>
+                <span class="profile-badge hidden" id="header-balance-badge">0 Б</span>
+            </button>
+        </div>
+
+        <header class="hero-header">
+            <h1 class="brand-title">Bumble Coffee</h1>
+            <div class="festive-divider" aria-hidden="true">
+                <span class="divider-line"></span>
+                <svg class="festive-star" viewBox="0 0 24 24" fill="none">
+                    <path d="M12 1L14.5 9.5L23 12L14.5 14.5L12 23L9.5 14.5L1 12L9.5 9.5L12 1Z" fill="url(#gold-grad)"/>
+                    <defs>
+                        <linearGradient id="gold-grad" x1="1" y1="1" x2="23" y2="23" gradientUnits="userSpaceOnUse">
+                            <stop offset="0%" stop-color="#FFF3D6"/>
+                            <stop offset="50%" stop-color="#D4A359"/>
+                            <stop offset="100%" stop-color="#8C6229"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span class="divider-line"></span>
+            </div>
+        </header>
+
+        <main class="main-content" id="home-view">
+            <section class="info-grid">
+                <article class="glass-card reveal">
+                    <div class="card-inner">
+                        <span class="corner-ornament top-left"></span>
+                        <span class="corner-ornament top-right"></span>
+                        <span class="corner-ornament bottom-left"></span>
+                        <span class="corner-ornament bottom-right"></span>
+                        <h2 class="section-label">Представление (на будущее)</h2>
+                    </div>
+                </article>
+
+                <article class="glass-card reveal">
+                    <div class="card-inner">
+                        <span class="corner-ornament top-left"></span>
+                        <span class="corner-ornament top-right"></span>
+                        <span class="corner-ornament bottom-left"></span>
+                        <span class="corner-ornament bottom-right"></span>
+                        <h2 class="section-label">Качество (на будущее)</h2>
+                    </div>
+                </article>
+            </section>
+
+            <section class="navigation-section reveal">
+                <nav class="action-grid action-grid-3" aria-label="Разделы">
+                    <button type="button" class="luxury-btn" id="nav-menu-btn">
+                        <span class="btn-text">Меню</span>
+                        <span class="btn-sheen"></span>
+                    </button>
+                    <button type="button" class="luxury-btn" id="nav-preorder-btn">
+                        <span class="btn-text">Предзаказ</span>
+                        <span class="btn-sheen"></span>
+                    </button>
+                    <button type="button" class="luxury-btn" id="nav-posts-btn">
+                        <span class="btn-text">Посты</span>
+                        <span class="btn-sheen"></span>
+                    </button>
+                </nav>
+            </section>
+        </main>
+
+        <section class="subpage-section hidden" id="menu-view" aria-label="Меню">
+            <div class="section-top-nav">
+                <button type="button" class="profile-trigger" id="back-from-menu-btn">
+                    <span class="profile-trigger-text">&larr; На главную</span>
+                </button>
+                <h2 class="section-page-title">Меню Bumble Coffee</h2>
+                <button type="button" class="profile-trigger" id="go-preorder-from-menu-btn">
+                    <span class="profile-trigger-text">Предзаказ</span>
+                    <span class="profile-badge" id="menu-cart-badge">0</span>
+                </button>
+            </div>
+
+            <div class="category-pills" id="menu-category-pills"></div>
+            <div class="menu-cards-grid" id="menu-cards-grid"></div>
+        </section>
+
+        <section class="subpage-section hidden" id="preorder-view" aria-label="Предзаказ">
+            <div class="section-top-nav">
+                <button type="button" class="profile-trigger" id="back-from-preorder-btn">
+                    <span class="profile-trigger-text">&larr; На главную</span>
+                </button>
+                <h2 class="section-page-title">Предзаказ к визиту</h2>
+            </div>
+
+            <div class="preorder-layout">
+                <div class="preorder-catalog-col">
+                    <div class="terminal-card">
+                        <h3 class="terminal-heading">1. Выберите напитки и добавки</h3>
+                        <div class="category-pills" id="preorder-category-pills"></div>
+                        <div class="preorder-menu-list" id="preorder-menu-list"></div>
+                    </div>
+                </div>
+
+                <div class="preorder-checkout-col">
+                    <div class="terminal-card">
+                        <h3 class="terminal-heading">2. Детали предзаказа</h3>
+
+                        <div class="preorder-cart-list" id="preorder-cart-list"></div>
+
+                        <form id="preorder-form" class="preorder-form" novalidate>
+                            <input type="text" id="preorder-hp-field" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+
+                            <label for="preorder-branch" class="input-label">Кофейня получения</label>
+                            <select id="preorder-branch" class="glass-select full-input">
+                                <option value="Bumble Coffee центр">Bumble Coffee центр</option>
+                                <option value="Bumble Coffee 9мкр">Bumble Coffee 9мкр</option>
+                            </select>
+
+                            <label for="preorder-time" class="input-label">Когда приготовить</label>
+                            <select id="preorder-time" class="glass-select full-input">
+                                <option value="Через 10 минут">Через 10 минут</option>
+                                <option value="Через 15 минут" selected>Через 15 минут</option>
+                                <option value="Через 20 минут">Через 20 минут</option>
+                                <option value="Через 30 минут">Через 30 минут</option>
+                                <option value="Через 45 минут">Через 45 минут</option>
+                            </select>
+
+                            <label for="preorder-guest-name" class="input-label">Имя для выдачи</label>
+                            <input type="text" id="preorder-guest-name" class="glass-input full-input" placeholder="Ваше имя" maxlength="30" required>
+
+                            <label for="preorder-guest-phone" class="input-label">Телефон для связи</label>
+                            <input type="tel" id="preorder-guest-phone" class="glass-input full-input" placeholder="+7 (900) 000-00-00" maxlength="18" inputmode="tel" autocomplete="tel" required>
+
+                            <label for="preorder-comment" class="input-label">Пожелания к заказу (необязательно)</label>
+                            <input type="text" id="preorder-comment" class="glass-input full-input" placeholder="Например: без сахара, погорячее" maxlength="120">
+
+                            <div class="loyalty-redeem-box hidden" id="preorder-loyalty-box">
+                                <label class="redeem-checkbox-label">
+                                    <input type="checkbox" id="use-points-checkbox">
+                                    <span>Списать баллы (доступно <strong id="preorder-available-points">0</strong> Б)</span>
+                                </label>
+                                <div class="redeem-slider-row hidden" id="redeem-controls-row">
+                                    <input type="number" id="redeem-points-input" class="glass-input" min="0" step="1" value="0">
+                                    <button type="button" class="nick-save-btn" id="redeem-max-btn">Максимум</button>
+                                </div>
+                            </div>
+
+                            <div class="preorder-summary">
+                                <div class="summary-line">
+                                    <span>Сумма заказа:</span>
+                                    <strong id="preorder-subtotal">0 ₽</strong>
+                                </div>
+                                <div class="summary-line">
+                                    <span>Оплата баллами:</span>
+                                    <strong id="preorder-discount">0 ₽</strong>
+                                </div>
+                                <div class="summary-line total-line">
+                                    <span>К оплате при получении:</span>
+                                    <strong id="preorder-final-total">0 ₽</strong>
+                                </div>
+                                <div class="summary-cashback" id="preorder-cashback-hint">Начислим +0 баллов после выдачи</div>
+                            </div>
+
+                            <button type="submit" class="luxury-btn submit-op-btn" id="submit-preorder-btn">
+                                <span class="btn-text">Оформить предзаказ</span>
+                                <span class="btn-sheen"></span>
+                            </button>
+                            <div class="op-feedback" id="preorder-feedback" aria-live="polite"></div>
+                        </form>
+                    </div>
+
+                    <div class="terminal-card my-orders-card" id="guest-orders-card">
+                        <h3 class="terminal-heading">Мои предзаказы</h3>
+                        <div class="guest-orders-list" id="guest-orders-list"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="posts-section hidden" id="posts-view" aria-label="Лента постов">
+            <div class="section-top-nav">
+                <button type="button" class="profile-trigger" id="back-from-posts-btn">
+                    <span class="profile-trigger-text">&larr; На главную</span>
+                </button>
+                <h2 class="section-page-title">Новости и посты</h2>
+            </div>
+
+            <div class="owner-composer hidden" id="owner-post-composer">
+                <h3 class="composer-heading">Новая публикация (Владелец)</h3>
+                <form id="create-post-form" class="composer-form">
+                    <input type="text" id="post-title-input" class="glass-input full-input" placeholder="Заголовок поста" maxlength="100" required>
+                    <textarea id="post-body-input" class="glass-input full-input post-textarea" placeholder="Текст публикации..." rows="4" maxlength="2000" required></textarea>
+                    <div class="composer-controls">
+                        <label for="post-image-input" class="file-pick-label">
+                            <span id="post-image-label-text">Прикрепить фото (необязательно)</span>
+                        </label>
+                        <input type="file" id="post-image-input" accept="image/jpeg,image/png,image/webp" class="hidden">
+                        <button type="submit" class="luxury-btn compact-btn publish-post-btn">
+                            <span class="btn-text">Опубликовать</span>
+                            <span class="btn-sheen"></span>
+                        </button>
+                    </div>
+                    <div class="profile-status-msg" id="post-composer-status" aria-live="polite"></div>
+                </form>
+            </div>
+
+            <div class="posts-feed" id="posts-feed"></div>
+        </section>
+    </div>
+
+    <div class="modal-overlay" id="profile-modal" aria-hidden="true">
+        <div class="loyalty-modal" role="dialog" aria-modal="true" aria-labelledby="loyalty-title">
+            <button type="button" class="modal-close" id="close-profile-btn" aria-label="Закрыть">&times;</button>
+
+            <div id="auth-view">
+                <div class="loyalty-header">
+                    <span class="loyalty-subtitle">Программа лояльности</span>
+                    <h2 class="loyalty-title" id="loyalty-title">Bumble Coffee</h2>
+                </div>
+
+                <div class="auth-tabs">
+                    <button type="button" class="auth-tab active" data-auth-tab="login">Вход</button>
+                    <button type="button" class="auth-tab" data-auth-tab="register">Регистрация</button>
+                </div>
+
+                <form id="login-form" class="auth-form">
+                    <input type="email" id="login-email" class="glass-input full-input" placeholder="Email" required autocomplete="email">
+                    <input type="password" id="login-password" class="glass-input full-input" placeholder="Пароль" required autocomplete="current-password">
+                    <button type="submit" class="luxury-btn auth-submit-btn">
+                        <span class="btn-text">Войти в профиль</span>
+                        <span class="btn-sheen"></span>
+                    </button>
+                </form>
+
+                <form id="register-form" class="auth-form hidden">
+                    <input type="text" id="reg-name" class="glass-input full-input" placeholder="Ваш никнейм" maxlength="24" required autocomplete="nickname">
+                    <input type="email" id="reg-email" class="glass-input full-input" placeholder="Email" required autocomplete="email">
+                    <input type="password" id="reg-password" class="glass-input full-input" placeholder="Придумайте пароль (от 6 символов)" minlength="6" required autocomplete="new-password">
+                    <button type="submit" class="luxury-btn auth-submit-btn">
+                        <span class="btn-text">Создать карту гостя</span>
+                        <span class="btn-sheen"></span>
+                    </button>
+                </form>
+
+                <div class="auth-feedback" id="auth-feedback" aria-live="polite"></div>
+            </div>
+
+            <div id="profile-view" class="hidden">
+                <div class="loyalty-header">
+                    <span class="loyalty-subtitle">Карта гостя Bumble Coffee</span>
+                </div>
+
+                <div class="profile-identity">
+                    <label for="avatar-file-input" class="avatar-upload-trigger" title="Изменить аватарку">
+                        <div class="modal-avatar-box" id="modal-avatar-box">
+                            <svg class="modal-avatar-placeholder" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                <circle cx="12" cy="8" r="4"/>
+                                <path d="M4.5 20.2c1.6-3.7 4.4-5.4 7.5-5.4s5.9 1.7 7.5 5.4"/>
+                            </svg>
+                        </div>
+                        <span class="avatar-edit-badge">Фото</span>
+                    </label>
+                    <input type="file" id="avatar-file-input" accept="image/jpeg,image/png,image/webp" class="hidden">
+
+                    <div class="nickname-display-row" id="nickname-display-row">
+                        <h2 class="loyalty-title nickname-heading" id="guest-nickname-display">Гость</h2>
+                        <button type="button" class="edit-nick-btn" id="open-nick-edit-btn" aria-label="Изменить никнейм" title="Изменить никнейм">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M12 20h9"/>
+                                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <form class="nickname-edit-form hidden" id="nickname-edit-form">
+                        <input type="text" id="nickname-edit-input" class="glass-input nick-input" placeholder="Новый никнейм" maxlength="24" required>
+                        <button type="submit" class="nick-save-btn">Сохранить</button>
+                        <button type="button" class="nick-cancel-btn" id="cancel-nick-edit-btn">&times;</button>
+                    </form>
+
+                    <div class="profile-status-msg" id="profile-status-msg" aria-live="polite"></div>
+                </div>
+
+                <div class="balance-card">
+                    <span class="balance-caption">Доступный баланс</span>
+                    <div class="balance-row">
+                        <span class="balance-value" id="guest-balance-value">0</span>
+                        <span class="balance-unit">баллов</span>
+                    </div>
+                    <span class="balance-rate">1 балл = 1 ₽ &bull; Оплата до 100% чека &bull; Кешбэк 5%</span>
+                </div>
+
+                <div class="qr-showcase">
+                    <div class="qr-frame">
+                        <div id="guest-qr-code"></div>
+                    </div>
+                    <div class="guest-code-row">
+                        <span class="guest-id-label">Код профиля:</span>
+                        <strong class="guest-id-value" id="guest-code-text">BC-0000</strong>
+                    </div>
+                    <p class="qr-hint">Покажите QR-код бариста для начисления 5% или списания баллов</p>
+                </div>
+
+                <div class="modal-footer-actions">
+                    <a href="barista.html" class="luxury-btn compact-btn hidden" id="open-barista-terminal-link" style="text-decoration:none; margin-bottom:0.85rem;">
+                        <span class="btn-text">Терминал бариста</span>
+                        <span class="btn-sheen"></span>
+                    </a>
+                    <button type="button" class="logout-btn" id="logout-btn">Выйти из аккаунта</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script type="module" src="js/script.js?v=5"></script>
+</body>
+</html>
